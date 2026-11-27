@@ -1,0 +1,963 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f3">
+<title>A Little Note for Uvaraj 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: #fff8f3;
+    color: #654653;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+:root {
+    --pink: #f5a9bd;
+    --dark: #bd5878;
+    --light: #ffe5ec;
+    --cream: #fff8f3;
+}
+
+/* PAGE NAVIGATION */
+
+.page {
+    display: none;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 90px 20px 45px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    isolation: isolate;
+}
+
+.page.active {
+    display: flex;
+    animation: pageReveal 0.65s ease both;
+}
+
+@keyframes pageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+h1, h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 75px);
+    margin: 20px 0;
+}
+
+h2 {
+    font-size: clamp(32px, 6vw, 48px);
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.tag {
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* BUTTONS */
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn {
+    border: none;
+    background: var(--dark);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 12px 5px;
+    transition: 0.3s;
+    min-height: 48px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #bd587844;
+}
+
+.btn:focus-visible,
+.tile:focus-visible,
+.back-btn:focus-visible {
+    outline: 3px solid var(--dark);
+    outline-offset: 4px;
+}
+
+.light-btn {
+    background: white;
+    color: var(--dark);
+    border: 1px solid #f1c8d3;
+}
+
+.back-btn {
+    background: transparent;
+    color: var(--dark);
+    border: 1px solid #e8bdca;
+    padding: 13px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    min-height: 48px;
+    margin: 12px 5px;
+}
+
+.back-btn:hover {
+    background: #fff0f3;
+}
+
+.page-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+}
+
+/* PROGRESS INDICATOR */
+
+.progress {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 auto 28px;
+}
+
+.progress span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #edcbd5;
+    transition: 0.25s;
+}
+
+.progress span.current {
+    width: 24px;
+    border-radius: 10px;
+    background: var(--dark);
+}
+
+/* HOME */
+
+.hero {
+    background: linear-gradient(
+        145deg,
+        #fff7f0,
+        #ffe1e9,
+        #fbd4df
+    );
+}
+
+.envelope {
+    font-size: 85px;
+    margin: 20px;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: rise 7s linear forwards;
+    z-index: 0;
+    opacity: 0.8;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* APOLOGY LETTER */
+
+.letter-section {
+    background: #fff8f3;
+}
+
+.letter {
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    text-align: left;
+    box-shadow: 0 10px 40px #8d536014;
+    border: 1px solid #f5dce2;
+}
+
+.letter p {
+    font-family: Georgia, serif;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.signature {
+    text-align: right;
+    color: var(--dark);
+    font-size: 23px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* REASONS */
+
+.reasons {
+    background: #fff0f3;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.tile {
+    border: 1px solid #f4d9e1;
+    border-radius: 22px;
+    background: white;
+    color: #654653;
+    padding: 25px 15px;
+    min-height: 165px;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.tile:hover {
+    transform: translateY(-5px);
+    background: #fff8fa;
+}
+
+.emoji {
+    display: block;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.tile strong {
+    display: block;
+    color: var(--dark);
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.reveal {
+    display: none;
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 20px;
+    line-height: 1.8;
+    animation: appear 0.4s ease;
+    border: 1px solid #f4d9e1;
+}
+
+.reveal.show {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PROMISE */
+
+.promise-section {
+    background: #fff8f3;
+}
+
+.promise-card {
+    background: white;
+    border-radius: 25px;
+    padding: 30px;
+    text-align: left;
+    border: 1px solid #f4d9e1;
+    box-shadow: 0 10px 35px #8d536010;
+}
+
+.promise-item {
+    padding: 20px 0;
+    border-bottom: 1px dashed #edcbd5;
+}
+
+.promise-item:last-child {
+    border: none;
+}
+
+.promise-item p {
+    font-size: 16px;
+}
+
+/* FINAL QUESTION */
+
+.final-section {
+    background: linear-gradient(
+        145deg,
+        #ffe6ed,
+        #fff7f0
+    );
+}
+
+.final-emoji {
+    font-size: 70px;
+    margin-bottom: 20px;
+}
+
+#answer {
+    margin-top: 25px;
+    font-weight: bold;
+    color: var(--dark);
+    font-size: 18px;
+    min-height: 55px;
+    line-height: 1.7;
+}
+
+footer {
+    display: none;
+    padding: 25px 15px;
+    text-align: center;
+    color: #986b7b;
+    font-size: 14px;
+    background: #fff7f3;
+}
+
+footer.show {
+    display: block;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+
+    .page {
+        padding: 80px 17px 35px;
+    }
+
+    h1 {
+        font-size: clamp(40px, 12vw, 58px);
+    }
+
+    h2 {
+        font-size: clamp(30px, 9vw, 42px);
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .tile {
+        min-height: 125px;
+        padding: 18px 14px;
+    }
+
+    .emoji {
+        font-size: 34px;
+        margin-bottom: 8px;
+    }
+
+    .letter {
+        padding: 23px;
+    }
+
+    .letter p {
+        font-size: 16px;
+    }
+
+    .promise-card {
+        padding: 22px;
+    }
+
+    .btn, .back-btn {
+        font-size: 14px;
+        padding: 14px 19px;
+    }
+
+    .page-controls {
+        gap: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =================================
+     PAGE 1: HOME
+================================= -->
+
+<section class="hero page active" id="home">
+
+<div class="container">
+
+    <div class="progress">
+        <span class="current"></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="envelope">💌</div>
+
+    <div class="tag">
+        A little website with a big feeling
+    </div>
+
+    <h1>Hey, Uvaraj...</h1>
+
+    <p>
+        Can I have two minutes?<br>
+        No lectures, no arguments.<br>
+        Just a little note from Swathi,<br>
+        with all my heart. 🥺
+    </p>
+
+    <div class="page-controls">
+        <button class="btn" onclick="goTo('letter')">
+            Open My Little Note 💗
+        </button>
+    </div>
+
+</div>
+</section>
+
+
+<!-- =================================
+     PAGE 2: APOLOGY LETTER
+================================= -->
+
+<section class="letter-section page" id="letter">
+
+<div class="container">
+
+    <div class="progress">
+        <span></span>
+        <span class="current"></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="tag">
+        From Swathi, honestly
+    </div>
+
+    <h2>I'm Sorry, Uvaraj ❤️</h2>
+
+    <div class="letter">
+
+        <p>
+        I know I scolded you, and I know some
+        of the words I said hurt you.
+        I may have spoken out of anger or
+        frustration, but that doesn't make
+        those words okay.
+        </p>
+
+        <p>
+        You didn't deserve to be hurt like that.
+        I'm truly sorry for making you feel that way.
+        I should have paused, understood the moment,
+        and spoken more gently instead of letting
+        my words do the hurting.
+        </p>
+
+        <p>
+        I'm not writing this to justify what I said
+        or to make you forget it instantly.
+        I just want you to know that I realise
+        I was wrong, and your feelings matter to me.
+        </p>
+
+        <p>
+        I'll try to listen better, choose my words
+        more carefully, and talk things through
+        instead of reacting in a way that hurts you.
+        </p>
+
+        <p>
+        And yes... I can be a little dramatic sometimes.
+        Okay, maybe more than a little. 😂
+        But I'm learning.
+        </p>
+
+        <div class="signature">
+            With love,<br>
+            Swathi ♡
+        </div>
+
+    </div>
+
+    <div class="page-controls">
+
+        <button class="back-btn" onclick="goTo('home')">
+            ← Previous
+        </button>
+
+        <button class="btn" onclick="goTo('reasons')">
+            Continue 💗
+        </button>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- =================================
+     PAGE 3: REASONS
+================================= -->
+
+<section class="reasons page" id="reasons">
+
+<div class="container">
+
+    <div class="progress">
+        <span></span>
+        <span></span>
+        <span class="current"></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="tag">
+        A few little reminders
+    </div>
+
+    <h2>Why You Matter To Me 💞</h2>
+
+    <p>Tap each card. There's a little surprise!</p>
+
+    <div class="grid">
+
+        <button class="tile" onclick="reveal('r1')">
+            <span class="emoji">🫶</span>
+            <strong>You Are Important</strong>
+            Tap to reveal
+        </button>
+
+        <button class="tile" onclick="reveal('r2')">
+            <span class="emoji">🌷</span>
+            <strong>Your Feelings Matter</strong>
+            Tap to reveal
+        </button>
+
+        <button class="tile" onclick="reveal('r3')">
+            <span class="emoji">😂</span>
+            <strong>You Put Up With Me</strong>
+            Tap to reveal
+        </button>
+
+    </div>
+
+    <div class="reveal" id="r1">
+        You aren't just someone I talk to.
+        You are someone whose happiness and feelings
+        genuinely matter to me. 💗
+    </div>
+
+    <div class="reveal" id="r2">
+        I don't want to win an argument and lose
+        the softness between us.
+        I want us to understand each other. 🌷
+    </div>
+
+    <div class="reveal" id="r3">
+        You deserve a medal for dealing with
+        my occasional drama.
+        The medal is imaginary, but the apology
+        is very real. 🏅😂
+    </div>
+
+    <div class="page-controls">
+
+        <button class="back-btn" onclick="goTo('letter')">
+            ← Previous
+        </button>
+
+        <button class="btn" onclick="goTo('promise')">
+            There's Something I Promise... 🤞
+        </button>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- =================================
+     PAGE 4: PROMISE
+================================= -->
+
+<section class="promise-section page" id="promise">
+
+<div class="container">
+
+    <div class="progress">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span class="current"></span>
+        <span></span>
+    </div>
+
+    <div class="tag">
+        Not just words
+    </div>
+
+    <h2>A Little Promise From Me 🤞</h2>
+
+    <div class="promise-card">
+
+        <div class="promise-item">
+
+            <p>👂 <strong>I'll listen first.</strong></p>
+
+            <p>
+                I'll try to understand what you're
+                feeling before reacting.
+            </p>
+
+        </div>
+
+        <div class="promise-item">
+
+            <p>💬 <strong>I'll speak more gently.</strong></p>
+
+            <p>
+                Even when I'm upset, I'll try not
+                to use words that hurt.
+            </p>
+
+        </div>
+
+        <div class="promise-item">
+
+            <p>🌱 <strong>I'll keep learning.</strong></p>
+
+            <p>
+                Trust and comfort are built through
+                actions, not one apology.
+            </p>
+
+        </div>
+
+        <div class="promise-item">
+
+            <p>❤️ <strong>Your feelings matter.</strong></p>
+
+            <p>
+                You don't have to pretend you're okay
+                just to make things easier for me.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="page-controls">
+
+        <button class="back-btn" onclick="goTo('reasons')">
+            ← Previous
+        </button>
+
+        <button class="btn" onclick="goTo('ending')">
+            One Last Thing... 🥺
+        </button>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- =================================
+     PAGE 5: FINAL QUESTION
+================================= -->
+
+<section class="final-section page" id="ending">
+
+<div class="container">
+
+    <div class="progress">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span class="current"></span>
+    </div>
+
+    <div class="final-emoji">🥺💐</div>
+
+    <div class="tag">
+        One last thing
+    </div>
+
+    <h2>Can I Make It Up To You?</h2>
+
+    <p>
+        I know an apology doesn't erase the hurt.
+        I hope, when you're ready, we can talk,
+        smile, and make things a little better —
+        one honest moment at a time.
+    </p>
+
+    <div>
+
+        <button class="btn"
+        onclick="respond('A hug is officially requested. No pressure — only when you feel ready. 🫂💗')">
+
+            A Hug? 🫂
+
+        </button>
+
+        <button class="btn light-btn"
+        onclick="respond('Take your time. I’ll be here when you’re ready to talk. ❤️')">
+
+            I Need A Little Time
+
+        </button>
+
+    </div>
+
+    <div id="answer" aria-live="polite"></div>
+
+    <p style="color:#bd5878">
+        Whatever you feel, I'll respect it. ♡
+    </p>
+
+    <div class="page-controls">
+
+        <button class="back-btn" onclick="goTo('promise')">
+            ← Previous
+        </button>
+
+    </div>
+
+</div>
+</section>
+
+
+<footer id="footer">
+
+    Made with a little courage, a lot of love,<br>
+    and one very sincere apology. 💗
+
+    <br><br>
+
+    — Swathi
+
+</footer>
+
+
+<script>
+
+/* =================================
+   STEP-BY-STEP PAGE NAVIGATION
+================================= */
+
+function goTo(sectionId) {
+
+    const nextPage = document.getElementById(sectionId);
+
+    if (!nextPage) return;
+
+    // Hide every page
+    document.querySelectorAll(".page").forEach(page => {
+
+        page.classList.remove("active");
+
+        page.setAttribute("aria-hidden", "true");
+
+    });
+
+    // Show only the selected page
+    nextPage.classList.add("active");
+
+    nextPage.setAttribute("aria-hidden", "false");
+
+    // Footer appears only on the final page
+    document.getElementById("footer")
+        .classList.toggle("show", sectionId === "ending");
+
+    // Scroll to top
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =================================
+   INTERACTIVE REASONS CARDS
+================================= */
+
+function reveal(id) {
+
+    const selected = document.getElementById(id);
+
+    const wasOpen = selected.classList.contains("show");
+
+    // Hide all reveal messages
+    document.querySelectorAll(".reveal").forEach(card => {
+
+        card.classList.remove("show");
+
+    });
+
+    // Reveal selected message
+    if (!wasOpen) {
+
+        selected.classList.add("show");
+
+    }
+
+}
+
+
+/* =================================
+   FINAL QUESTION RESPONSES
+================================= */
+
+function respond(message) {
+
+    document.getElementById("answer").textContent = message;
+
+}
+
+
+/* =================================
+   FLOATING HEARTS ANIMATION
+================================= */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const hearts = ["💗", "💕", "♡", "💖", "🌸"];
+
+    heart.textContent =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+
+        heart.remove();
+
+    }, 7000);
+
+}
+
+setInterval(createHeart, 1500);
+
+
+/* =================================
+   INITIAL PAGE SETTINGS
+================================= */
+
+document.querySelectorAll(".page").forEach(page => {
+
+    page.setAttribute(
+        "aria-hidden",
+        page.id !== "home" ? "true" : "false"
+    );
+
+});
+
+</script>
+
+</body>
+</html>
